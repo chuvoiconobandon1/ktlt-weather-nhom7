@@ -1,0 +1,4 @@
+body.theme-sunny  { background: linear-gradient(#f9d423, #ff4e50); }
+body.theme-cloudy { background: linear-gradient(#bdc3c7, #2c3e50); }
+body.theme-rainy  { background: linear-gradient(#4b6cb7, #182848); }
+body.theme-night  { background: linear-gradient(#0f2027, #2c5364); }
