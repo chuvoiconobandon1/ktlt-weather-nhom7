@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body>
+    <header>
+        <h1>Weather & Air Quality Dashboard</h1>
+    </header>
+    <main>
+        <section id="search-section">
+            <form id="search-form">
+                <input type="text" id="city-input" placeholder="Nhập tên thành phố..." aria-label="Tên thành phố">
+
+                <button type="submit">Tìm kiếm</button>
+            </form>
+
+            <button id="location-btn">
+                Dùng vị trí của tôi
+            </button>
+        </section>
+        <!-- Thông báo -->
+        <div id="loading" hidden>Đang tải...</div>
+        <div id="error-message" role="alert" hidden></div>
+        <!-- Thời tiết hiện tại -->
+        <section id="current-weather">
+            <h2 id="city-name">--</h2>
+            <div id="weather-icon"></div>
+            <h2 id="temperature">--°C</h2>
+            <p id="weather-description">--</p>
+
+            <p>Độ ẩm: <span id="humidity">--</span></p>
+            <p>Gió: <span id="wind-speed">--</span></p>
+            <p>Áp suất: <span id="pressure">--</span></p>
+        </section>
+        <!-- Chất lượng không khí -->
+        <section id="air-quality">
+            <h2>Chất lượng không khí</h2>
+            <p>AQI: <span id="aqi-value">--</span></p>
+            <p id="aqi-level">--</p>
+        </section>
+        <!-- Dự báo 5 ngày -->
+        <section id="forecast-section">
+            <h2>Dự báo 5 ngày</h2>
+            <div id="forecast-container"></div>
+        </section>
+        <!-- Biểu đồ 24 giờ -->
+        <section id="chart-section">
+            <h2>Thời tiết trong 24 giờ</h2>
+
+            <div style="position: relative; height: 350px;">
+                <canvas id="weather-chart"></canvas>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Nguồn dữ liệu: Open-Meteo</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
