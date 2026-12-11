@@ -1,7 +1,12 @@
+import { getWeatherIcon } from "./icons.js";
 // Hàm cập nhật thông tin thời tiết
 export function renderCurrent(data) {
     const current = data.current;
+    document.getElementById("weather-icon").textContent =
+        getWeatherIcon(current.weatherCode, current.isDay);
 
+    document.getElementById("weather-description").textContent =
+        current.description ?? "--";
     document.getElementById("city-name").textContent =
         data.location.name;
 

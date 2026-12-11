@@ -1,12 +1,13 @@
 import { getWeatherIcon } from './icons.js';
 
 export function renderForecast(daily) {
-  const container = document.getElementById('forecast');
+  const container = document.getElementById('forecast-container');
   container.innerHTML = '';
 
   daily.slice(0, 5).forEach((day) => {
     const date = new Date(day.date + 'T00:00:00');
     const weekday = date.toLocaleDateString('vi-VN', { weekday: 'short' });
+    
 
     const card = document.createElement('div');
     card.className = 'forecast-card';
