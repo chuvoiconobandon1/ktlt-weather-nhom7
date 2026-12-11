@@ -1,0 +1,112 @@
+:root {
+  --text: #fff;
+  --card-bg: rgba(255, 255, 255, 0.15);
+  --radius: 16px;
+  --gap: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.6s;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  padding: var(--gap);
+  margin: var(--gap);
+}
+
+button {
+  margin: 0 8px 8px var(--gap);
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  padding: var(--gap);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.dashboard .card { margin: 0; }
+
+.forecast {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+}
+.forecast .card { min-width: 110px; flex: 0 0 auto; }
+
+canvas, img { max-width: 100%; }
+
+@media (min-width: 768px) {
+  .dashboard { grid-template-columns: 1fr 1fr; }
+  .full-width { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1100px) {
+  .dashboard { grid-template-columns: 2fr 1fr; }
+}
+[hidden] { display: none !important; }
+
+header, footer { text-align: center; padding: var(--gap); }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  padding: var(--gap);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#search-section,
+#current-weather,
+#air-quality,
+#forecast-section,
+#chart-section {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  padding: var(--gap);
+}
+
+#search-section { display: flex; flex-wrap: wrap; gap: 8px; }
+#search-form { display: flex; gap: 8px; flex: 1 1 260px; }
+#city-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+}
+
+#loading, #error-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--gap);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+#error-message { background: rgba(200, 40, 40, 0.75); }
+
+#forecast-container { display: flex; gap: var(--gap); overflow-x: auto; }
+#forecast-container > * { flex: 0 0 auto; min-width: 110px; }
+
+@media (min-width: 768px) {
+  main { grid-template-columns: 1fr 1fr; }
+  #search-section, #forecast-section, #chart-section { grid-column: 1 / -1; }
+}
