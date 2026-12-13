@@ -1,8 +1,7 @@
 let weatherChart = null;
-
+Chart.defaults.color = 'white';
 export function renderChart(hourly) {
-  const canvas = document.getElementById('weatherChart');
-  if (weatherChart) {
+const canvas = document.getElementById('weather-chart');  if (weatherChart) {
     weatherChart.destroy();
   }
 
@@ -30,6 +29,7 @@ export function renderChart(hourly) {
       ]
     },
     options: {
+      color: 'white',
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
