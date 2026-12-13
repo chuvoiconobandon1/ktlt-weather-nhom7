@@ -27,7 +27,6 @@ body {
 }
 
 button {
-  margin: 0 8px 8px var(--gap);
   padding: 8px 16px;
   border: none;
   border-radius: 8px;
@@ -66,12 +65,13 @@ header, footer { text-align: center; padding: var(--gap); }
 
 main {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
   padding: var(--gap);
   max-width: 1200px;
   margin: 0 auto;
 }
+main > * { min-width: 0; }
 
 #search-section,
 #current-weather,
@@ -107,6 +107,27 @@ main {
 #forecast-container > * { flex: 1 0 110px; }
 
 @media (min-width: 768px) {
-  main { grid-template-columns: 1fr 1fr; }
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #search-section, #forecast-section, #chart-section { grid-column: 1 / -1; }
 }
+@media (max-width: 767px) {
+  h1 {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+    overflow-wrap: anywhere;
+  }
+  #search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #city-input {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  #search-form button,
+  #search-section > button {
+    flex: 1 1 100%;
+    white-space: nowrap;
+  }
+}
+  
