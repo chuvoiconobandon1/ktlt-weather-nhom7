@@ -104,7 +104,7 @@ main {
 #error-message { background: rgba(200, 40, 40, 0.75); }
 
 #forecast-container { display: flex; gap: var(--gap); overflow-x: auto; }
-#forecast-container > * { flex: 0 0 auto; min-width: 110px; }
+#forecast-container > * { flex: 1 0 110px; }
 
 @media (min-width: 768px) {
   main { grid-template-columns: 1fr 1fr; }
