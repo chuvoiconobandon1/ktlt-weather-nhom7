@@ -1,31 +1,73 @@
-body.theme-sunny  { background: linear-gradient(#f9d423, #ff4e50); }
-body.theme-cloudy { background: linear-gradient(#bdc3c7, #2c3e50); }
-body.theme-rainy  { background: linear-gradient(#4b6cb7, #182848); }
-body.theme-night  { background: linear-gradient(#0f2027, #2c5364); }
+html {
+  background-color: #0f172a;
+}
+
+body {
+  isolation: isolate;
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -24px;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(8px) brightness(0.76);
+  transform: scale(1.04);
+  transition: filter 0.4s ease;
+  pointer-events: none;
+}
+
+body.theme-sunny::before {
+  background-image: url("../images/sunny.jpg");
+  filter: blur(8px) brightness(0.74);
+}
+
+body.theme-cloudy::before {
+  background-image: url("../images/cloudy.jpg");
+  filter: blur(8px) brightness(0.72);
+}
+
+body.theme-rainy::before {
+  background-image: url("../images/rainy.jpg");
+  filter: blur(8px) brightness(0.78);
+}
+
+body.theme-night::before {
+  background-image: url("../images/night.avif");
+  filter: blur(8px) brightness(0.82);
+}
+
 body.theme-sunny {
-  --card-bg: rgba(0, 0, 0, 0.45);
+  --card-bg: rgba(0, 0, 0, 0.32);
   --weather-card-border: rgba(255, 224, 150, 0.28);
   --weather-divider: rgba(255, 224, 150, 0.35);
   --weather-text: #ffffff;
   --weather-muted: rgba(255, 245, 225, 0.82);
   --weather-mascot-shadow: rgba(0, 0, 0, 0.55);
 }
+
 body.theme-cloudy {
-  --card-bg: rgba(0, 0, 0, 0.25);
+  --card-bg: rgba(0, 0, 0, 0.28);
   --weather-card-border: rgba(255, 255, 255, 0.22);
   --weather-divider: rgba(255, 255, 255, 0.3);
   --weather-text: #ffffff;
   --weather-muted: rgba(241, 245, 249, 0.82);
   --weather-mascot-shadow: rgba(0, 0, 0, 0.45);
 }
+
 body.theme-rainy {
-  --card-bg: rgba(0, 0, 0, 0.25);
+  --card-bg: rgba(0, 0, 0, 0.3);
   --weather-card-border: rgba(165, 200, 255, 0.26);
   --weather-divider: rgba(165, 200, 255, 0.32);
   --weather-text: #ffffff;
   --weather-muted: rgba(226, 238, 255, 0.82);
   --weather-mascot-shadow: rgba(0, 0, 0, 0.5);
 }
+
 body.theme-night {
   --card-bg: rgba(255, 255, 255, 0.12);
   --weather-card-border: rgba(186, 230, 253, 0.22);
@@ -34,4 +76,7 @@ body.theme-night {
   --weather-muted: rgba(224, 242, 254, 0.8);
   --weather-mascot-shadow: rgba(0, 0, 0, 0.55);
 }
-body.theme-sunny h1 { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); }
+
+body.theme-sunny h1 {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
