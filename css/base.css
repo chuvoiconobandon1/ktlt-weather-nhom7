@@ -74,8 +74,6 @@ main {
 main > * { min-width: 0; }
 
 #search-section,
-#current-weather,
-#air-quality,
 #forecast-section,
 #chart-section {
   background: var(--card-bg);
@@ -108,7 +106,7 @@ main > * { min-width: 0; }
 
 @media (min-width: 768px) {
   main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #search-section, #forecast-section, #chart-section { grid-column: 1 / -1; }
+  #search-section, #current-weather, #forecast-section, #chart-section { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
   h1 {

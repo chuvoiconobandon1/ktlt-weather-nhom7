@@ -49,7 +49,7 @@ export async function getWeatherData(lat, lon) {
     const weatherParams = new URLSearchParams({
         latitude: lat,
         longitude: lon,
-        current: "temperature_2m,relative_humidity_2m,wind_speed_10m,pressure_msl,weather_code,is_day",
+        current: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,pressure_msl,weather_code,is_day",
         hourly: "temperature_2m,relative_humidity_2m",
         daily: "temperature_2m_max,temperature_2m_min,weather_code",
         timezone: "auto",
@@ -83,6 +83,7 @@ export async function getWeatherData(lat, lon) {
 
         current: {
             temp: current.temperature_2m,
+            feelsLike: current.apparent_temperature,
             humidity: current.relative_humidity_2m,
             windSpeed: current.wind_speed_10m,
             pressure: current.pressure_msl,

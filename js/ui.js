@@ -1,14 +1,14 @@
-import { getWeatherIcon } from "./icons.js";
 // Hàm cập nhật thông tin thời tiết
 export function renderCurrent(data) {
     const current = data.current;
-    document.getElementById("weather-icon").textContent =
-        getWeatherIcon(current.weatherCode, current.isDay);
+    const locationText = data.location.country
+        ? `${data.location.name}, ${data.location.country}`
+        : data.location.name;
 
     document.getElementById("weather-description").textContent =
         current.description ?? "--";
-    document.getElementById("city-name").textContent =
-        data.location.name;
+
+    document.getElementById("city-name").textContent = locationText;
 
     document.getElementById("temperature").textContent =
         current.temp + "°C";
@@ -19,14 +19,12 @@ export function renderCurrent(data) {
     document.getElementById("wind-speed").textContent =
         current.windSpeed + " km/h";
 
-    document.getElementById("pressure").textContent =
-        current.pressure + " hPa";
+    const aqiElement = document.getElementById("aqi-value");
+    aqiElement.textContent = current.aqi ?? "--";
+    aqiElement.title = current.aqiLevel ?? "Chưa có dữ liệu";
 
-    document.getElementById("aqi-value").textContent =
-        current.aqi ?? "--";
-
-    document.getElementById("aqi-level").textContent =
-        current.aqiLevel ?? "Chưa có dữ liệu";
+    document.getElementById("feels-like").textContent =
+        (current.feelsLike ?? current.temp) + "°C";
 }
 
 // Hiển thị trạng thái đang tải
