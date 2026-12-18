@@ -42,12 +42,20 @@ button {
 }
 .dashboard .card { margin: 0; }
 
-.forecast {
-  display: flex;
-  gap: var(--gap);
-  overflow-x: auto;
+.forecast { display: block; }
+.forecast-row {
+  display: grid;
+  grid-template-columns: 70px 36px 40px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
-.forecast .card { min-width: 110px; flex: 0 0 auto; }
+.forecast-row:first-child { border-top: 0; }
+.fr-icon { font-size: 1.5rem; }
+.fr-min  { opacity: 0.7; text-align: right; }
+.fr-bar  { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
+.fr-fill { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #7ee0a5, #f2c94c); }
 
 canvas, img { max-width: 100%; }
 
@@ -101,8 +109,6 @@ main > * { min-width: 0; }
 }
 #error-message { background: rgba(200, 40, 40, 0.75); }
 
-#forecast-container { display: flex; gap: var(--gap); overflow-x: auto; }
-#forecast-container > * { flex: 1 0 110px; }
 
 @media (min-width: 768px) {
   main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -128,4 +134,41 @@ main > * { min-width: 0; }
     white-space: nowrap;
   }
 }
+
+:root {
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Mặc định: chỉ số phụ, ghi chú, nút, ô nhập */
+body, input, button {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Tên thành phố và trạng thái (Fredoka SemiBold) */
+.weather-location, .weather-tip-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* Số nhiệt độ chính (Fredoka Bold) */
+.weather-temp {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+/* Dự báo và biểu đồ theo giờ (Plus Jakarta Sans SemiBold) */
+.fr-day, .fr-min, .fr-max,
+.forecast-day, .forecast-temps,
+.hourly-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+/* Chỉ số phụ: độ ẩm, gió, áp suất, AQI, ghi chú (Medium / Regular) */
+.metric-value { font-weight: 500; }
+.metric-label, .note { font-weight: 400; opacity: 0.8; }
   

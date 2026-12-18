@@ -7,7 +7,7 @@
     <title>Weather Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/themes.css">
     <link rel="stylesheet" href="css/weather-card.css">
@@ -161,9 +161,9 @@
                             ></path>
                         </svg>
                         <span class="weather-metric-sep"></span>
-                        <p>Wind Speed</p>
+                        <p class="metric-label">Wind Speed</p>
                         <span class="weather-metric-sep"></span>
-                        <p id="wind-speed">--</p>
+                        <p id="wind-speed" class="metric-value">--</p>
                     </div>
                     <div class="weather-metric">
                         <svg
@@ -187,9 +187,9 @@
                             </defs>
                         </svg>
                         <span class="weather-metric-sep"></span>
-                        <p>AQI</p>
+                        <p class="metric-label">AQI</p>
                         <span class="weather-metric-sep"></span>
-                        <p id="aqi-value">--</p>
+                        <p id="aqi-value" class="metric-value">--</p>
                     </div>
                     <div class="weather-metric">
                         <svg
@@ -206,9 +206,9 @@
                             ></path>
                         </svg>
                         <span class="weather-metric-sep"></span>
-                        <p>Humidity</p>
+                        <p class="metric-label">Humidity</p>
                         <span class="weather-metric-sep"></span>
-                        <p id="humidity">--</p>
+                        <p id="humidity" class="metric-value">--</p>
                     </div>
                 </div>
                 <div class="weather-mascot">
@@ -287,18 +287,18 @@
                         </svg>
                         <span class="weather-mascot-shadow"></span>
                     </div>
-                    <p class="weather-feels-like">Feels like <span id="feels-like">--°C</span></p>
+                    <p class="weather-feels-like note">Feels like <span id="feels-like">--°C</span></p>
                 </div>
             </div>
         </section>
         <!-- Dự báo 5 ngày -->
         <section id="forecast-section">
             <h2>Dự báo 5 ngày</h2>
-            <div id="forecast-container"></div>
+            <div id="forecast" class="forecast"></div>
         </section>
         <!-- Biểu đồ 24 giờ -->
         <section id="chart-section">
-            <h2>Thời tiết trong 24 giờ</h2>
+            <h2 class="hourly-title">Thời tiết trong 24 giờ</h2>
 
             <div style="position: relative; height: 350px;">
                 <canvas id="weather-chart"></canvas>
@@ -306,7 +306,7 @@
         </section>
     </main>
     <footer>
-        <p>Nguồn dữ liệu: Open-Meteo</p>
+        <p class="note">Nguồn dữ liệu: Open-Meteo</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>

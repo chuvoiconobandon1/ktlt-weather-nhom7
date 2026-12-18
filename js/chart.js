@@ -25,7 +25,7 @@ export function renderChart(hourly) {
   const minTemp = Math.floor(Math.min(...hourly.temps)) - 1;
   const maxTemp = Math.ceil(Math.max(...hourly.temps)) + 1;
 
-  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
   Chart.defaults.color = COLORS.muted;
 
   weatherChart = new Chart(canvas, {

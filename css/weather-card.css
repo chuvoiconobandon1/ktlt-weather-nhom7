@@ -20,7 +20,7 @@ MIT License, Copyright (c) Uncannypotato69
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--weather-card-border, rgba(255, 255, 255, 0.2));
   padding: 0.5em 1em;
-  font-family: "Nunito", system-ui, sans-serif;
+  font-family: var(--font-body);
   color: var(--weather-text, var(--text));
   box-shadow: 0px 8px 24px 0px rgba(0, 0, 0, 0.28);
   transition: background 0.6s, color 0.4s, border-color 0.4s;
@@ -57,13 +57,7 @@ MIT License, Copyright (c) Uncannypotato69
 
 .weather-location {
   font-size: 0.75rem;
-  font-weight: 300;
   color: var(--weather-muted, rgba(255, 255, 255, 0.82));
-}
-
-.weather-temp {
-  font-size: 1.5em;
-  font-weight: 600;
 }
 
 .weather-tip {
@@ -76,7 +70,6 @@ MIT License, Copyright (c) Uncannypotato69
 
 .weather-tip-text {
   font-size: 0.625rem;
-  font-weight: 300;
 }
 
 .weather-divider-horizontal {
@@ -171,6 +164,5 @@ MIT License, Copyright (c) Uncannypotato69
 
 .weather-feels-like {
   text-align: center;
-  font-weight: 300;
   color: var(--weather-muted, rgba(255, 255, 255, 0.82));
 }
