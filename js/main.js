@@ -9,6 +9,7 @@ import {
 import { getCurrentLocation } from "./geolocation.js";
 import { applyTheme } from "./theme.js";
 import { renderForecast } from "./forecast.js";
+import { renderMetrics } from "./metrics.js";
 import { renderChart } from "./chart.js";
 import { searchCity, getWeatherData } from "./api.js";
 
@@ -37,6 +38,7 @@ function setLoading(status) {
 function renderAll(data) {
     renderCurrent(data);
     renderForecast(data.daily);
+    renderMetrics(data.current, data.daily[0]);
     renderChart(data.hourly);
 
     applyTheme(
