@@ -1,57 +1,141 @@
+// Biến module: giữ biểu đồ đang hiển thị để destroy() trước khi vẽ lại
 let weatherChart = null;
-Chart.defaults.color = 'white';
+
+// Màu chữ/lưới sáng, hợp với thẻ kính mờ trên nền gradient tối
+const COLORS = {
+  text: 'rgba(255, 255, 255, 0.85)',
+  muted: 'rgba(255, 255, 255, 0.6)',
+  grid: 'rgba(255, 255, 255, 0.12)',
+  temp: '#ffb347',
+  tempFill: 'rgba(255, 179, 71, 0.18)',
+  humidity: 'rgba(255, 255, 255, 0.28)',
+  humidityBorder: 'rgba(255, 255, 255, 0.55)'
+};
+
 export function renderChart(hourly) {
-const canvas = document.getElementById('weather-chart');  if (weatherChart) {
+  const canvas = document.getElementById('weather-chart');
+  if (!canvas) return;
+
+  if (weatherChart) {
     weatherChart.destroy();
+    weatherChart = null;
   }
 
+  const isMobile = window.innerWidth < 600;
+  const minTemp = Math.floor(Math.min(...hourly.temps)) - 1;
+  const maxTemp = Math.ceil(Math.max(...hourly.temps)) + 1;
+
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.color = COLORS.muted;
+
   weatherChart = new Chart(canvas, {
-    type: 'line',
+    type: 'bar',
     data: {
       labels: hourly.labels,
       datasets: [
         {
+          type: 'line',
           label: 'Nhiệt độ (°C)',
           data: hourly.temps,
-          borderColor: 'orange',
-          backgroundColor: 'orange',
           yAxisID: 'yTemp',
-          tension: 0.3
+          order: 0, // vẽ phía trên cột
+          borderColor: COLORS.temp,
+          backgroundColor: COLORS.tempFill,
+          pointBackgroundColor: COLORS.temp,
+          pointBorderColor: '#fff',
+          pointBorderWidth: 1.5,
+          pointRadius: isMobile ? 2 : 4,
+          pointHoverRadius: 6,
+          borderWidth: 3,
+          tension: 0.4,
+          fill: false
         },
         {
+          type: 'bar',
           label: 'Độ ẩm (%)',
           data: hourly.humidity,
-          borderColor: 'dodgerblue',
-          backgroundColor: 'dodgerblue',
           yAxisID: 'yHumidity',
-          tension: 0.3
+          order: 1,
+          backgroundColor: COLORS.humidity,
+          borderColor: COLORS.humidityBorder,
+          borderWidth: 1,
+          borderRadius: 6,
+          borderSkipped: false,
+          barPercentage: 0.65,
+          categoryPercentage: 0.9
         }
       ]
     },
     options: {
-      color: 'white',
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
+      layout: { padding: { top: 4, right: 4 } },
       plugins: {
-        title: { display: true, text: 'Nhiệt độ và độ ẩm theo giờ' }
+        title: {
+          display: true,
+          text: 'Nhiệt độ (đường) và độ ẩm (cột) theo giờ',
+          color: COLORS.text,
+          font: { size: 13, weight: '600' },
+          padding: { bottom: 8 }
+        },
+        legend: {
+          position: 'top',
+          align: 'end',
+          labels: {
+            color: COLORS.text,
+            usePointStyle: true,
+            boxWidth: 8,
+            boxHeight: 8,
+            padding: 14
+          }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(15, 23, 42, 0.92)',
+          titleColor: '#fff',
+          bodyColor: '#fff',
+          padding: 10,
+          cornerRadius: 10,
+          callbacks: {
+            title: (items) => 'Lúc ' + items[0].label,
+            label: (ctx) => {
+              const unit = ctx.dataset.yAxisID === 'yTemp' ? '°C' : '%';
+              return ` ${ctx.dataset.label.split(' (')[0]}: ${ctx.parsed.y}${unit}`;
+            }
+          }
+        }
       },
       scales: {
         x: {
-          title: { display: true, text: 'Giờ' }
+          grid: { display: false },
+          border: { color: COLORS.grid },
+          ticks: {
+            color: COLORS.muted,
+            autoSkip: true,
+            maxTicksLimit: isMobile ? 5 : 8,
+            maxRotation: 0
+          },
+          title: { display: !isMobile, text: 'Giờ', color: COLORS.muted }
         },
         yTemp: {
           type: 'linear',
           position: 'left',
-          title: { display: true, text: 'Nhiệt độ (°C)' }
+          min: minTemp,
+          max: maxTemp,
+          grid: { color: COLORS.grid },
+          border: { display: false },
+          ticks: { color: COLORS.muted, callback: (v) => v + '°', maxTicksLimit: 6 },
+          title: { display: !isMobile, text: 'Nhiệt độ (°C)', color: COLORS.muted }
         },
         yHumidity: {
           type: 'linear',
           position: 'right',
           min: 0,
           max: 100,
-          title: { display: true, text: 'Độ ẩm (%)' },
-          grid: { drawOnChartArea: false }
+          grid: { drawOnChartArea: false },
+          border: { display: false },
+          ticks: { color: COLORS.muted, callback: (v) => v + '%', stepSize: 20 },
+          title: { display: !isMobile, text: 'Độ ẩm (%)', color: COLORS.muted }
         }
       }
     }
