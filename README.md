@@ -19,13 +19,23 @@ Môn: Kỹ thuật lập trình trên JavaScript, Nhóm 7.
 
 ## Cấu trúc thư mục
 ```
+index.html          Trang chính
 css/
-  base.css      Reset, layout, thẻ, ô tìm, nút, biến màu
-  themes.css    4 theme: sunny, cloudy, rainy, night
+  base.css          Reset, font, layout, hero, dự báo, chỉ số phụ
+  themes.css        4 theme nền ảnh mờ: sunny, cloudy, rainy, night
 js/
-  theme.js      applyTheme(weatherCode, isDay)
-  chart.js      Vẽ biểu đồ 24h
-  [api.js, ui.js, main.js, constants.js, geolocation.js: điền theo repo]
+  api.js            Gọi API Open-Meteo (thời tiết, AQI, geocoding)
+  constants.js      URL API, bảng mô tả thời tiết, mức AQI
+  geolocation.js    Lấy vị trí hiện tại (Geolocation API)
+  icons.js          Ánh xạ mã WMO sang icon và tên tiếng Việt
+  hero.js           Hiển thị khối thời tiết chính (Hero)
+  forecast.js       Hiển thị dự báo 5 ngày kèm thanh dải nhiệt độ
+  metrics.js        Hiển thị thẻ gió, độ ẩm, áp suất, cao/thấp, AQI
+  chart.js          Vẽ biểu đồ nhiệt độ & độ ẩm 24h (Chart.js)
+  theme.js          Áp dụng theme theo mã thời tiết & ngày/đêm
+  ui.js             Trạng thái loading và thông báo lỗi
+  main.js           Điều phối sự kiện và luồng dữ liệu
+images/             Ảnh nền 4 trạng thái thời tiết
 docs/screenshots/   Ảnh minh họa 4 theme
 ```
 
