@@ -126,7 +126,7 @@ main > * { min-width: 0; }
 
 @media (min-width: 768px) {
   main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #search-section, #current-weather, .dashboard-row, #chart-section { grid-column: 1 / -1; }
+  #search-section, #hero, .dashboard-row, #chart-section { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
   #search-form {
@@ -146,7 +146,7 @@ main > * { min-width: 0; }
 }
 
 :root {
-  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-display: 'Baloo 2', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
@@ -156,13 +156,13 @@ body, input, button {
   font-weight: 400;
 }
 
-/* Tên thành phố và trạng thái (Fredoka SemiBold) */
+/* Tên thành phố và trạng thái (Baloo 2 SemiBold) */
 .weather-location, .weather-tip-text {
   font-family: var(--font-display);
   font-weight: 600;
 }
 
-/* Số nhiệt độ chính (Fredoka Bold) */
+/* Số nhiệt độ chính (Baloo 2 Bold) */
 .weather-temp {
   font-family: var(--font-display);
   font-weight: 700;
@@ -211,5 +211,43 @@ body, input, button {
 
 @media (max-width: 800px) {
   .dashboard-row { grid-template-columns: 1fr; }
+}
+
+.hero {
+  text-align: center;
+  padding: 24px 16px 8px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.hero-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.8;
+  font-weight: 500;
+}
+.hero-city {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 600;       /* SemiBold */
+  line-height: 1.2;
+}
+.hero-temp {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: clamp(4.5rem, 12vw, 7rem);
+  font-weight: 800;       /* ExtraBold; đổi 700 nếu muốn nhẹ hơn */
+  line-height: 1.05;
+  margin: 0;
+}
+.hero-desc {
+  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;       /* SemiBold */
+  line-height: 1.3;
+}
+.hero-range {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.85;
+  margin-top: 4px;
 }
   

@@ -1,5 +1,4 @@
 import {
-    renderCurrent,
     showLoading,
     hideLoading,
     showError,
@@ -8,6 +7,7 @@ import {
 
 import { getCurrentLocation } from "./geolocation.js";
 import { applyTheme } from "./theme.js";
+import { renderHero } from "./hero.js";
 import { renderForecast } from "./forecast.js";
 import { renderMetrics } from "./metrics.js";
 import { renderChart } from "./chart.js";
@@ -36,7 +36,7 @@ function setLoading(status) {
 
 // Hiển thị toàn bộ dữ liệu thời tiết
 function renderAll(data) {
-    renderCurrent(data);
+    renderHero(data);
     renderForecast(data.daily);
     renderMetrics(data.current, data.daily[0]);
     renderChart(data.hourly);
