@@ -129,7 +129,8 @@ locationBtn.addEventListener("click", async () => {
 // Tự động tải thời tiết khi mở website
 const lastCity = localStorage.getItem("lastCity") || "Hà Nội";
 
-// Theme mặc định trong lúc chờ API
+// Theme mặc định trong lúc chờ API (gắn lên window để tiện kiểm thử trong Console)
+window.applyTheme = applyTheme;
 applyTheme(3, true);
 
 cityInput.value = lastCity;

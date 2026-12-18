@@ -72,6 +72,12 @@ export async function getWeatherData(lat, lon) {
     const current = weather.current;
     const aqi = air.current?.us_aqi ?? null;
 
+    // Lấy 24 giờ bắt đầu từ giờ hiện tại
+    const currentHour = current.time ? `${current.time.slice(0, 13)}:00` : "";
+    const exactIndex = weather.hourly.time.indexOf(currentHour);
+    const nextIndex = weather.hourly.time.findIndex(time => time >= currentHour);
+    const startIndex = exactIndex >= 0 ? exactIndex : (nextIndex >= 0 ? nextIndex : 0);
+
     // Chuẩn hóa dữ liệu
     return {
         location: {
@@ -105,14 +111,14 @@ export async function getWeatherData(lat, lon) {
 
         hourly: {
             labels: weather.hourly.time
-                .slice(0, 24)
+                .slice(startIndex, startIndex + 24)
                 .map(time => time.split("T")[1]),
 
             temps: weather.hourly.temperature_2m
-                .slice(0, 24),
+                .slice(startIndex, startIndex + 24),
 
             humidity: weather.hourly.relative_humidity_2m
-                .slice(0, 24)
+                .slice(startIndex, startIndex + 24)
         }
     };
 }
