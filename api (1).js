@@ -1,4 +1,4 @@
-// js/api.js — Người A (bản đầy đủ)
+
 // Nhiệm vụ: gọi API và TRẢ VỀ DỮ LIỆU ĐÃ CHUẨN HÓA. KHÔNG đụng vào DOM.
 //
 // Hàm export:
@@ -9,19 +9,6 @@
 //   getWeatherByCity(name)        -> tìm thành phố + lấy thời tiết (tiện dụng)
 //   getWeatherByCoords(lat, lon)  -> tên từ tọa độ + lấy thời tiết (dùng cho Geolocation)
 
-import {
-  GEOCODING_URL,
-  FORECAST_URL,
-  AIR_QUALITY_URL,
-  REVERSE_GEOCODING_URL,
-  FORECAST_DAYS,
-  HOURLY_COUNT,
-  SEARCH_RESULT_COUNT,
-  REQUEST_TIMEOUT_MS,
-  DEFAULT_LOCATION_NAME,
-  getWeatherInfo,
-  getAqiInfo,
-} from "./constants.js";
 
 // =====================================================================
 // 1. fetchJson — hàm gọi mạng dùng chung. Mọi lỗi -> Error có message tiếng Việt

@@ -3,65 +3,137 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Weather Dashboard</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/themes.css">
 </head>
 
 <body>
-    <header>
-        <h1>Weather & Air Quality Dashboard</h1>
-    </header>
-    <main>
-        <section id="search-section">
-            <form id="search-form">
-                <input type="text" id="city-input" placeholder="Nhập tên thành phố..." aria-label="Tên thành phố">
+    <div class="app-shell">
+        <header class="app-header">
+            <p class="app-eyebrow">Thời tiết &amp; Không khí</p>
+            <h1>Weather Dashboard</h1>
+        </header>
 
-                <button type="submit">Tìm kiếm</button>
-            </form>
+        <main>
+            <section id="search-section" class="glass-card" aria-label="Tìm kiếm thành phố">
+                <form id="search-form">
+                    <input type="text" id="city-input" placeholder="Nhập tên thành phố..." aria-label="Tên thành phố" autocomplete="off">
+                    <button type="submit" class="btn-primary">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        <span>Tìm kiếm</span>
+                    </button>
+                </form>
 
-            <button id="location-btn">
-                Dùng vị trí của tôi
-            </button>
-        </section>
-        <!-- Thông báo -->
-        <div id="loading" hidden>Đang tải...</div>
-        <div id="error-message" role="alert" hidden></div>
-        <!-- Thời tiết hiện tại -->
-        <section id="current-weather">
-            <h2 id="city-name">--</h2>
-            <div id="weather-icon"></div>
-            <h2 id="temperature">--°C</h2>
-            <p id="weather-description">--</p>
+                <button type="button" id="location-btn" class="btn-secondary">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Dùng vị trí của tôi</span>
+                </button>
+            </section>
 
-            <p>Độ ẩm: <span id="humidity">--</span></p>
-            <p>Gió: <span id="wind-speed">--</span></p>
-            <p>Áp suất: <span id="pressure">--</span></p>
-        </section>
-        <!-- Chất lượng không khí -->
-        <section id="air-quality">
-            <h2>Chất lượng không khí</h2>
-            <p>AQI: <span id="aqi-value">--</span></p>
-            <p id="aqi-level">--</p>
-        </section>
-        <!-- Dự báo 5 ngày -->
-        <section id="forecast-section">
-            <h2>Dự báo 5 ngày</h2>
-            <div id="forecast-container"></div>
-        </section>
-        <!-- Biểu đồ 24 giờ -->
-        <section id="chart-section">
-            <h2>Thời tiết trong 24 giờ</h2>
-
-            <div style="position: relative; height: 350px;">
-                <canvas id="weather-chart"></canvas>
+            <!-- Thông báo -->
+            <div id="loading" class="status-banner" role="status" aria-live="polite" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Đang tải...</span>
             </div>
-        </section>
-    </main>
-    <footer>
-        <p>Nguồn dữ liệu: Open-Meteo</p>
-    </footer>
+            <div id="error-message" class="status-banner" role="alert" hidden></div>
+
+            <!-- Thời tiết hiện tại -->
+            <section id="current-weather" class="glass-card" aria-label="Thời tiết hiện tại">
+                <h2 id="city-name">--</h2>
+
+                <div class="weather-hero">
+                    <div id="weather-icon" aria-hidden="true"></div>
+                    <p id="temperature">--°C</p>
+                </div>
+
+                <p id="weather-description">--</p>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <svg class="ui-icon metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        <span class="metric-label">Độ ẩm</span>
+                        <span class="metric-value" id="humidity">--</span>
+                    </div>
+                    <div class="metric-item">
+                        <svg class="ui-icon metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+                            <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+                            <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+                        </svg>
+                        <span class="metric-label">Gió</span>
+                        <span class="metric-value" id="wind-speed">--</span>
+                    </div>
+                    <div class="metric-item">
+                        <svg class="ui-icon metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m12 14 4-4"></path>
+                            <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                        </svg>
+                        <span class="metric-label">Áp suất</span>
+                        <span class="metric-value" id="pressure">--</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chất lượng không khí -->
+            <section id="air-quality" class="glass-card" aria-label="Chất lượng không khí">
+                <div class="section-heading">
+                    <h2 class="heading-with-icon">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                        <span>Chất lượng không khí</span>
+                    </h2>
+                    <span class="aqi-tag">US AQI</span>
+                </div>
+
+                <div class="aqi-body">
+                    <div class="aqi-score">
+                        <span class="aqi-caption">Chỉ số AQI</span>
+                        <strong id="aqi-value">--</strong>
+                    </div>
+                    <div class="aqi-detail">
+                        <p id="aqi-level">--</p>
+                        <div class="aqi-scale" aria-hidden="true"></div>
+                        <div class="aqi-scale-labels" aria-hidden="true">
+                            <span>Tốt</span>
+                            <span>TB</span>
+                            <span>Kém</span>
+                            <span>Nguy hại</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dự báo 5 ngày -->
+            <section id="forecast-section" class="glass-card" aria-label="Dự báo 5 ngày">
+                <h2>Dự báo 5 ngày</h2>
+                <div id="forecast-container"></div>
+            </section>
+
+            <!-- Biểu đồ 24 giờ -->
+            <section id="chart-section" class="glass-card" aria-label="Biểu đồ 24 giờ">
+                <h2>Thời tiết trong 24 giờ</h2>
+                <div class="chart-wrapper">
+                    <canvas id="weather-chart"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Nguồn dữ liệu: Open-Meteo</p>
+        </footer>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
     <script type="module" src="js/main.js"></script>

@@ -8,10 +8,11 @@
   <h3>Mở Console (F12) để xem kết quả</h3>
   <!-- Phải chạy bằng Live Server (http://localhost), mở file:// sẽ bị chặn module. -->
   <script type="module">
-    import {
-      searchCity, searchCities, getWeatherData,
-      getWeatherByCity, getWeatherByCoords, reverseGeocode,
-    } from "./js/api.js";
+   import {
+    searchCity,
+    getWeatherData,
+    getWeatherByCity
+ } from "./js/api.js";
 
     async function run(label, fn) {
       try { console.log(label, await fn()); }

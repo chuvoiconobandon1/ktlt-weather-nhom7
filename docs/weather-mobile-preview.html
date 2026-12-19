@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xem thử Weather Dashboard (Mobile Blue + Desktop gốc)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .preview-viewport {
+      margin: 0 auto;
+      border-radius: 26px;
+      border: 6px solid rgba(128, 128, 128, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      transition: width 0.28s ease, background 0.5s ease;
+      color: #f8fbff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      max-width: 100%;
+    }
+
+    /* Mobile (<= 767px): Tông xanh dương đậm/nhạt */
+    .preview-viewport.theme-sunny {
+      background: linear-gradient(170deg, #0c4a6e 0%, #0284c7 52%, #38bdf8 100%);
+      --card-bg: rgba(8, 47, 73, 0.54);
+      --card-border: rgba(186, 230, 253, 0.34);
+      --surface-subtle: rgba(255, 255, 255, 0.14);
+      --accent-text: #082f49;
+    }
+    .preview-viewport.theme-cloudy {
+      background: linear-gradient(170deg, #102a43 0%, #1d4e7a 54%, #2b6cb0 100%);
+      --card-bg: rgba(16, 42, 67, 0.58);
+      --card-border: rgba(147, 197, 253, 0.28);
+      --surface-subtle: rgba(56, 189, 248, 0.13);
+      --accent-text: #0c4a6e;
+    }
+    .preview-viewport.theme-rainy {
+      background: linear-gradient(170deg, #0f172a 0%, #1e3a5f 50%, #2563eb 100%);
+      --card-bg: rgba(15, 23, 42, 0.58);
+      --card-border: rgba(147, 197, 253, 0.28);
+      --surface-subtle: rgba(59, 130, 246, 0.16);
+      --accent-text: #0f172a;
+    }
+    .preview-viewport.theme-night {
+      background: linear-gradient(170deg, #061325 0%, #0f2744 54%, #1d4370 100%);
+      --card-bg: rgba(15, 39, 68, 0.62);
+      --card-border: rgba(125, 211, 252, 0.24);
+      --surface-subtle: rgba(56, 189, 248, 0.11);
+      --accent-text: #061325;
+    }
+
+    /* Desktop (>= 768px): Giữ 4 theme gốc */
+    .preview-viewport.is-desktop.theme-sunny {
+      background: linear-gradient(#f9d423, #ff4e50);
+      --card-bg: rgba(0, 0, 0, 0.45);
+      --card-border: rgba(255, 255, 255, 0.22);
+      --surface-subtle: rgba(0, 0, 0, 0.22);
+      --accent-text: #c2410c;
+    }
+    .preview-viewport.is-desktop.theme-cloudy {
+      background: linear-gradient(#bdc3c7, #2c3e50);
+      --card-bg: rgba(0, 0, 0, 0.25);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --surface-subtle: rgba(255, 255, 255, 0.12);
+      --accent-text: #1e293b;
+    }
+    .preview-viewport.is-desktop.theme-rainy {
+      background: linear-gradient(#4b6cb7, #182848);
+      --card-bg: rgba(0, 0, 0, 0.25);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --surface-subtle: rgba(255, 255, 255, 0.12);
+      --accent-text: #1e3a8a;
+    }
+    .preview-viewport.is-desktop.theme-night {
+      background: linear-gradient(#0f2027, #2c5364);
+      --card-bg: rgba(255, 255, 255, 0.12);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --surface-subtle: rgba(255, 255, 255, 0.08);
+      --accent-text: #0f2027;
+    }
+
+    .preview-viewport * { box-sizing: border-box; }
+    .ui-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .app-shell {
+      width: 100%;
+      padding: 16px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .app-header { text-align: center; padding: 4px 4px 2px; }
+    .app-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(219, 234, 254, 0.85);
+      margin-bottom: 4px;
+    }
+    .app-header h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+    .theme-sunny .app-header h1 { text-shadow: 0 2px 10px rgba(8, 47, 73, 0.35); }
+    .is-desktop.theme-sunny .app-header h1 { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55); }
+
+    .w-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(4, 19, 40, 0.3);
+      min-width: 0;
+    }
+    .glass-card h2 { font-size: 0.95rem; font-weight: 700; margin: 0; }
+    .heading-with-icon { display: inline-flex; align-items: center; gap: 8px; }
+
+    .search-section { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+    .search-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: 100%; }
+    .city-input {
+      width: 100%; min-width: 0; min-height: 46px; padding: 8px 12px;
+      font-size: 15px; color: #0f172a; background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(186, 230, 253, 0.8); border-radius: 14px; outline: none;
+    }
+    .w-btn {
+      min-height: 46px; padding: 8px 14px; border: none; border-radius: 14px;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #082f49; }
+    .btn-secondary { width: 100%; background: rgba(30, 64, 110, 0.55); color: #eff6ff; border: 1px solid rgba(147, 197, 253, 0.35); }
+    .is-desktop .btn-primary { background: #ffffff; color: var(--accent-text); }
+    .is-desktop .btn-secondary { width: auto; background: var(--surface-subtle); border-color: rgba(255, 255, 255, 0.25); }
+
+    .current-weather { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px 16px; }
+    .city-name { font-size: 1.35rem; font-weight: 700; margin: 0; }
+    .weather-hero { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .weather-icon { font-size: 3.4rem; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22)); }
+    .temperature { font-size: 3.1rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin: 0; font-variant-numeric: tabular-nums; }
+    .weather-description { font-size: 0.95rem; font-weight: 500; color: rgba(219, 234, 254, 0.85); margin: 0 0 4px; }
+
+    .metrics-grid { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .metric-item {
+      background: var(--surface-subtle); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px; padding: 10px 4px; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; min-width: 0;
+    }
+    .metric-icon { width: 16px; height: 16px; color: #7dd3fc; }
+    .is-desktop .metric-icon { color: rgba(255, 255, 255, 0.8); }
+    .metric-label { font-size: 12px; color: rgba(219, 234, 254, 0.82); }
+    .metric-value { font-size: 0.84rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .air-quality { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .aqi-tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--surface-subtle); border: 1px solid rgba(255, 255, 255, 0.18); }
+    .aqi-body { display: flex; align-items: center; gap: 14px; }
+    .aqi-score {
+      flex: 0 0 auto; min-width: 82px; padding: 10px; border-radius: 14px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.32);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .is-desktop .aqi-score { background: var(--surface-subtle); border-color: rgba(255, 255, 255, 0.16); }
+    .aqi-caption { font-size: 12px; color: rgba(219, 234, 254, 0.82); }
+    .aqi-value { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+    .aqi-detail { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    .aqi-level { font-size: 1rem; font-weight: 700; margin: 0; }
+    .aqi-scale { width: 100%; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #22c55e 0%, #eab308 32%, #f97316 58%, #ef4444 80%, #9333ea 100%); border: 1px solid rgba(255, 255, 255, 0.25); }
+    .aqi-scale-labels { display: flex; justify-content: space-between; font-size: 12px; color: rgba(219, 234, 254, 0.82); }
+
+    .forecast-section { display: flex; flex-direction: column; gap: 12px; }
+    .forecast-container { display: flex; flex-direction: column; gap: 8px; }
+    .forecast-card {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px;
+      background: var(--surface-subtle); border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .forecast-day { font-size: 0.92rem; font-weight: 600; text-align: left; }
+    .forecast-icon { font-size: 1.5rem; line-height: 1; text-align: center; }
+    .forecast-temps { font-size: 0.92rem; font-weight: 700; text-align: right; white-space: nowrap; }
+
+    .chart-section { display: flex; flex-direction: column; gap: 10px; }
+    .chart-legend { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 12px; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+    .chart-wrapper { position: relative; width: 100%; height: 220px; }
+    .app-footer { text-align: center; padding: 4px 8px 2px; font-size: 12px; color: rgba(219, 234, 254, 0.82); }
+
+    .preview-viewport.is-tiny .app-shell { padding: 14px 10px 18px; }
+    .preview-viewport.is-tiny .search-form { grid-template-columns: minmax(0, 1fr); }
+    .preview-viewport.is-tiny .aqi-score { min-width: 72px; padding: 8px 6px; }
+    .preview-viewport.is-tiny .metric-value { font-size: 12px; }
+    .preview-viewport.is-tiny .section-heading { flex-wrap: wrap; }
+
+    .preview-viewport.is-desktop .app-shell { padding: 20px; gap: 16px; }
+    .preview-viewport.is-desktop .glass-card { border-radius: 16px; }
+    .preview-viewport.is-desktop .search-section { flex-direction: row; align-items: center; }
+    .preview-viewport.is-desktop .search-form { flex: 1; }
+    .preview-viewport.is-desktop .w-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .preview-viewport.is-desktop .search-section,
+    .preview-viewport.is-desktop .forecast-section,
+    .preview-viewport.is-desktop .chart-section { grid-column: 1 / -1; }
+    .preview-viewport.is-desktop .forecast-container { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .preview-viewport.is-desktop .forecast-card { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 14px 10px; text-align: center; }
+    .preview-viewport.is-desktop .forecast-day, .preview-viewport.is-desktop .forecast-temps { text-align: center; }
+    .preview-viewport.is-desktop .forecast-icon { font-size: 1.9rem; }
+    .preview-viewport.is-desktop .chart-wrapper { height: 270px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6">
+  <div class="max-w-5xl mx-auto space-y-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-base font-bold text-[var(--foreground)]">Xem thử: Mobile (tông xanh dương) &amp; Desktop (gốc)</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Dữ liệu chỉ để xem thử bố cục — website thật lấy hoàn toàn từ Open-Meteo API qua <code>js/api.js</code> và icon thời tiết từ <code>js/icons.js</code>.</p>
+        </div>
+        <span id="size-badge" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">390px · Điện thoại chuẩn</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 border-t border-[var(--border)] text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)] font-medium mr-1">Kích thước:</span>
+          <button type="button" data-size="320" class="ctrl-size px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">320px</button>
+          <button type="button" data-size="375" class="ctrl-size px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">375px</button>
+          <button type="button" data-size="390" class="ctrl-size px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer font-semibold">390px</button>
+          <button type="button" data-size="430" class="ctrl-size px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">430px</button>
+          <button type="button" data-size="820" class="ctrl-size px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Desktop (820px)</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)] font-medium mr-1">Theme:</span>
+          <button type="button" data-theme="sunny" class="ctrl-theme px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer font-semibold">Sunny</button>
+          <button type="button" data-theme="cloudy" class="ctrl-theme px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Cloudy</button>
+          <button type="button" data-theme="rainy" class="ctrl-theme px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Rainy</button>
+          <button type="button" data-theme="night" class="ctrl-theme px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Night</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto pb-4">
+      <div id="viewport" class="preview-viewport theme-sunny" style="width: 390px;">
+        <div class="app-shell">
+          <header class="app-header">
+            <p class="app-eyebrow">Thời tiết &amp; Không khí</p>
+            <h1>Weather Dashboard</h1>
+          </header>
+
+          <main class="w-main">
+            <section class="glass-card search-section">
+              <form class="search-form" onsubmit="event.preventDefault();">
+                <input type="text" class="city-input" id="pv-input" value="Hà Nội" placeholder="Nhập tên thành phố..." aria-label="Tên thành phố" />
+                <button type="submit" class="w-btn btn-primary">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  <span>Tìm kiếm</span>
+                </button>
+              </form>
+              <button type="button" class="w-btn btn-secondary">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Dùng vị trí của tôi</span>
+              </button>
+            </section>
+
+            <section class="glass-card current-weather">
+              <h2 class="city-name" id="pv-city">Hà Nội</h2>
+              <div class="weather-hero">
+                <div class="weather-icon" id="pv-icon" aria-hidden="true">☀️</div>
+                <p class="temperature" id="pv-temp">31°C</p>
+              </div>
+              <p class="weather-description" id="pv-desc">Trời quang</p>
+              <div class="metrics-grid">
+                <div class="metric-item">
+                  <svg class="ui-icon metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                  <span class="metric-label">Độ ẩm</span>
+                  <span class="metric-value" id="pv-humidity">58%</span>
+                </div>
+                <div class="metric-item">
+                  <svg class="ui-icon metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path><path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path><path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path></svg>
+                  <span class="metric-label">Gió</span>
+                  <span class="metric-value" id="pv-wind">12 km/h</span>
+                </div>
+                <div class="metric-item">
+                  <svg class="ui-icon metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
+                  <span class="metric-label">Áp suất</span>
+                  <span class="metric-value" id="pv-pressure">1012 hPa</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="glass-card air-quality">
+              <div class="section-heading">
+                <h2 class="heading-with-icon">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                  <span>Chất lượng không khí</span>
+                </h2>
+                <span class="aqi-tag">US AQI</span>
+              </div>
+              <div class="aqi-body">
+                <div class="aqi-score">
+                  <span class="aqi-caption">Chỉ số AQI</span>
+                  <strong class="aqi-value" id="pv-aqi">42</strong>
+                </div>
+                <div class="aqi-detail">
+                  <p class="aqi-level" id="pv-aqi-level">Tốt</p>
+                  <div class="aqi-scale"></div>
+                  <div class="aqi-scale-labels"><span>Tốt</span><span>TB</span><span>Kém</span><span>Nguy hại</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="glass-card forecast-section">
+              <h2>Dự báo 5 ngày</h2>
+              <div class="forecast-container" id="pv-forecast"></div>
+            </section>
+
+            <section class="glass-card chart-section">
+              <h2>Thời tiết trong 24 giờ</h2>
+              <div class="chart-legend">
+                <span><i class="legend-dot" style="background:#fbbf24;"></i>Nhiệt độ (°C)</span>
+                <span><i class="legend-dot" style="background:#60a5fa;"></i>Độ ẩm (%)</span>
+              </div>
+              <div class="chart-wrapper"><canvas id="pv-chart"></canvas></div>
+            </section>
+          </main>
+
+          <footer class="app-footer"><p>Nguồn dữ liệu: Open-Meteo</p></footer>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = {
+      sunny: { city: 'Hà Nội', icon: '☀️', temp: '31°C', desc: 'Trời quang', humidity: '58%', wind: '12 km/h', pressure: '1012 hPa', aqi: '42', aqiLevel: 'Tốt', forecast: [['Thứ 7', '☀️', '31° / 24°'], ['CN', '🌤️', '30° / 23°'], ['Thứ 2', '☀️', '32° / 24°'], ['Thứ 3', '🌤️', '29° / 22°'], ['Thứ 4', '🌦️', '27° / 21°']], temps: [24,23,23,25,28,30,31,30,28,26,25,24], hum: [72,74,75,68,60,56,54,58,63,68,71,73] },
+      cloudy: { city: 'Đà Nẵng', icon: '☁️', temp: '25°C', desc: 'Nhiều mây', humidity: '76%', wind: '16 km/h', pressure: '1015 hPa', aqi: '64', aqiLevel: 'Trung bình', forecast: [['Thứ 7', '☁️', '25° / 21°'], ['CN', '🌤️', '27° / 21°'], ['Thứ 2', '☁️', '26° / 20°'], ['Thứ 3', '🌦️', '24° / 20°'], ['Thứ 4', '🌤️', '27° / 21°']], temps: [21,21,22,23,24,25,25,24,23,22,22,21], hum: [80,82,81,78,75,74,76,78,79,80,81,82] },
+      rainy: { city: 'TP. Hồ Chí Minh', icon: '🌧️', temp: '26°C', desc: 'Mưa', humidity: '89%', wind: '21 km/h', pressure: '1008 hPa', aqi: '35', aqiLevel: 'Tốt', forecast: [['Thứ 7', '🌧️', '26° / 23°'], ['CN', '⛈️', '27° / 23°'], ['Thứ 2', '🌦️', '28° / 24°'], ['Thứ 3', '🌧️', '26° / 23°'], ['Thứ 4', '🌤️', '30° / 24°']], temps: [24,23,23,24,25,26,26,25,24,24,23,23], hum: [86,88,90,91,90,89,88,90,91,89,88,87] },
+      night: { city: 'Hà Nội', icon: '🌙', temp: '21°C', desc: 'Trời quang', humidity: '72%', wind: '9 km/h', pressure: '1016 hPa', aqi: '82', aqiLevel: 'Trung bình', forecast: [['Thứ 7', '🌙', '26° / 19°'], ['CN', '🌤️', '27° / 20°'], ['Thứ 2', '☁️', '25° / 19°'], ['Thứ 3', '☀️', '28° / 20°'], ['Thứ 4', '🌤️', '27° / 21°']], temps: [23,22,21,20,20,19,19,20,22,24,25,24], hum: [68,70,72,74,76,78,79,75,70,66,65,67] }
+    };
+    const SIZE_LABELS = { 320: '320px · Điện thoại nhỏ', 375: '375px · iPhone SE', 390: '390px · Điện thoại chuẩn', 430: '430px · Điện thoại lớn', 820: '820px · Desktop gốc' };
+    const viewport = document.getElementById('viewport');
+    const sizeBadge = document.getElementById('size-badge');
+    const forecastEl = document.getElementById('pv-forecast');
+    const canvas = document.getElementById('pv-chart');
+    let currentTheme = 'sunny';
+    let currentSize = 390;
+
+    function drawChart(scene) {
+      const wrap = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      if (!w || !h) return;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+      const isMobile = currentSize < 768;
+      const padL = 32, padR = 34, padT = 12, padB = 26;
+      const cw = w - padL - padR, ch = h - padT - padB;
+      const tMin = Math.min(...scene.temps) - 2, tMax = Math.max(...scene.temps) + 2;
+      const labels = ['00h','02h','04h','06h','08h','10h','12h','14h','16h','18h','20h','22h'];
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.font = '11px system-ui, sans-serif';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (ch / 4) * i;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillText(Math.round(tMax - ((tMax - tMin) / 4) * i) + '°', padL - 6, y);
+        ctx.fillStyle = '#bfdbfe'; ctx.textAlign = 'left';
+        ctx.fillText((100 - 25 * i) + '%', w - padR + 6, y);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.84)'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      labels.forEach((lbl, i) => { if (isMobile && i % 2 !== 0 && i !== 11) return; ctx.fillText(lbl, padL + (cw / 11) * i, padT + ch + 8); });
+      function plot(data, min, max, color) {
+        const pts = data.map((v, i) => ({ x: padL + (cw / 11) * i, y: padT + ch - ((v - min) / (max - min)) * ch }));
+        ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+        pts.forEach((p, i) => { if (!i) ctx.moveTo(p.x, p.y); else { const pr = pts[i-1], mx = (pr.x+p.x)/2; ctx.bezierCurveTo(mx, pr.y, mx, p.y, p.x, p.y); } });
+        ctx.stroke(); ctx.fillStyle = color;
+        pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, isMobile ? 2.4 : 3.2, 0, Math.PI * 2); ctx.fill(); });
+      }
+      plot(scene.temps, tMin, tMax, '#fbbf24'); plot(scene.hum, 0, 100, '#60a5fa');
+    }
+
+    function renderScene(theme) {
+      currentTheme = theme; const s = SCENES[theme];
+      viewport.classList.remove('theme-sunny','theme-cloudy','theme-rainy','theme-night');
+      viewport.classList.add('theme-' + theme);
+      document.getElementById('pv-input').value = s.city;
+      document.getElementById('pv-city').textContent = s.city;
+      document.getElementById('pv-icon').textContent = s.icon;
+      document.getElementById('pv-temp').textContent = s.temp;
+      document.getElementById('pv-desc').textContent = s.desc;
+      document.getElementById('pv-humidity').textContent = s.humidity;
+      document.getElementById('pv-wind').textContent = s.wind;
+      document.getElementById('pv-pressure').textContent = s.pressure;
+      document.getElementById('pv-aqi').textContent = s.aqi;
+      document.getElementById('pv-aqi-level').textContent = s.aqiLevel;
+      forecastEl.innerHTML = s.forecast.map(([d,ic,t]) => `<div class="forecast-card"><div class="forecast-day">${d}</div><div class="forecast-icon">${ic}</div><div class="forecast-temps">${t}</div></div>`).join('');
+      setTimeout(() => drawChart(s), 40);
+    }
+
+    function setSize(size) {
+      currentSize = Number(size);
+      viewport.style.width = currentSize + 'px';
+      viewport.classList.toggle('is-tiny', currentSize <= 359);
+      viewport.classList.toggle('is-desktop', currentSize >= 768);
+      sizeBadge.textContent = SIZE_LABELS[currentSize] || (currentSize + 'px');
+      setTimeout(() => drawChart(SCENES[currentTheme]), 300);
+    }
+
+    document.querySelectorAll('.ctrl-size').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.ctrl-size').forEach(b => { b.className = 'ctrl-size px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer'; });
+      btn.className = 'ctrl-size px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer font-semibold';
+      setSize(btn.dataset.size);
+    }));
+    document.querySelectorAll('.ctrl-theme').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.ctrl-theme').forEach(b => { b.className = 'ctrl-theme px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer'; });
+      btn.className = 'ctrl-theme px-3 py-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer font-semibold';
+      renderScene(btn.dataset.theme);
+    }));
+    window.addEventListener('resize', () => drawChart(SCENES[currentTheme]));
+    renderScene('sunny');
+  </script>
+</body>
+</html>
