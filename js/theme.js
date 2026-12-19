@@ -1,4 +1,4 @@
-const THEMES = ['theme-sunny', 'theme-cloudy', 'theme-rainy', 'theme-night'];
+const THEMES = ['theme-sunny', 'theme-cloudy', 'theme-rainy', 'theme-snow', 'theme-night'];
 
 export function getThemeClass(code, isDay) {
   if (!isDay) return 'theme-night';
@@ -10,6 +10,9 @@ export function getThemeClass(code, isDay) {
     (code >= 80 && code <= 82) ||
     code >= 95;
   if (isRain) return 'theme-rainy';
+
+  const isSnow = (code >= 71 && code <= 77) || code === 85 || code === 86;
+  if (isSnow) return 'theme-snow';
 
   return 'theme-cloudy';
 }

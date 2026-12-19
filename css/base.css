@@ -1,16 +1,11 @@
+/* === Biến & Reset === */
 :root {
-  --text: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.8);
+  --text: #fff;
   --card-bg: rgba(255, 255, 255, 0.15);
-  --card-border: rgba(255, 255, 255, 0.2);
-  --surface-subtle: rgba(255, 255, 255, 0.12);
-  --surface-hover: rgba(255, 255, 255, 0.22);
-  --accent: #ffffff;
-  --accent-text: #182848;
-  --shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
   --radius: 16px;
-  --radius-sm: 12px;
   --gap: 16px;
+  --font-display: 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 *,
@@ -27,24 +22,47 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
+  font-weight: 400;
   color: var(--text);
   min-height: 100vh;
   min-height: 100dvh;
-  line-height: 1.45;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.6s ease;
 }
 
-[hidden] {
-  display: none !important;
+input, button {
+  font-family: var(--font-body);
+  font-weight: 500;
 }
 
-canvas,
-img {
-  max-width: 100%;
-  display: block;
+button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+#city-input:focus-visible {
+  outline: 2px solid rgba(186, 230, 253, 0.9);
+  outline-offset: 2px;
 }
 
 .ui-icon {
@@ -53,89 +71,83 @@ img {
   flex-shrink: 0;
 }
 
-/* ===== Khung chung (Desktop giữ bố cục gốc max-width: 1200px) ===== */
-.app-shell {
-  width: 100%;
+canvas, img { max-width: 100%; }
+
+[hidden] { display: none !important; }
+
+/* === Header & Footer === */
+header, footer {
+  text-align: center;
+  padding: var(--gap);
+}
+
+header {
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--gap);
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap);
-  min-height: 100vh;
-  min-height: 100dvh;
+  padding: 24px var(--gap) 8px;
 }
 
-.app-header,
-.app-footer,
-header,
-footer {
-  text-align: center;
-  padding: 8px 0;
+header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 3.5vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  overflow-wrap: anywhere;
 }
 
-.app-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 4px;
+.note {
+  font-size: 0.85rem;
+  font-weight: 400;
+  opacity: 0.82;
 }
 
-.app-header h1 {
-  font-size: clamp(1.5rem, 5vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
+/* === Layout chính & Thẻ kính === */
 main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
-  width: 100%;
-  flex: 1;
+  padding: var(--gap);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-main > * {
-  min-width: 0;
-}
+main > * { min-width: 0; }
 
-/* ===== Thẻ kính (Card) ===== */
-.card,
-.glass-card,
 #search-section,
-#current-weather,
-#air-quality,
 #forecast-section,
 #chart-section {
   background: var(--card-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--card-border);
   border-radius: var(--radius);
   padding: var(--gap);
-  box-shadow: var(--shadow);
 }
 
-section h2 {
-  font-size: 1rem;
-  font-weight: 700;
+.glass {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
-.heading-with-icon {
-  display: inline-flex;
-  align-items: center;
+/* === Tìm kiếm & Gợi ý thành phố === */
+#search-section {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-/* ===== Tìm kiếm ===== */
-#search-section {
+.search-controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
+  gap: 8px;
+  width: 100%;
 }
 
 #search-form {
@@ -151,58 +163,21 @@ section h2 {
   min-height: 44px;
   padding: 10px 14px;
   font-size: 16px;
-  font-family: inherit;
   color: #0f172a;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
   outline: none;
-  transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 
 #city-input::placeholder {
   color: #64748b;
 }
 
-#city-input:focus-visible {
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.55);
-}
-
-button {
-  min-height: 44px;
-  padding: 8px 16px;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
-}
-
-button:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -210,38 +185,77 @@ button:focus-visible {
 }
 
 .btn-secondary {
-  background: var(--surface-subtle);
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 600;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--surface-hover);
+  background: rgba(255, 255, 255, 0.26);
 }
 
-/* ===== Trạng thái tải / lỗi ===== */
-.status-banner,
-#loading,
-#error-message {
+.suggestions-list {
+  list-style: none;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+}
+
+.suggestions-list li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.suggestion-item {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 0;
+  background: transparent;
+  color: #f8fafc;
+  justify-content: space-between;
+  text-align: left;
+  white-space: normal;
+  gap: 12px;
+}
+
+.suggestion-item:hover,
+.suggestion-item:focus-visible {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.suggestion-name {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.suggestion-meta {
+  font-size: 0.8rem;
+  color: rgba(219, 234, 254, 0.78);
+  text-align: right;
+}
+
+/* === Thông báo === */
+#loading, #error-message {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   text-align: center;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 0.92rem;
-  font-weight: 500;
+  padding: 14px var(--gap);
+  border-radius: var(--radius);
   background: var(--card-bg);
-  border: 1px solid var(--card-border);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 #error-message {
   background: rgba(200, 40, 40, 0.82);
-  border-color: rgba(255, 190, 190, 0.45);
 }
 
 .spinner {
@@ -255,345 +269,199 @@ button:focus-visible {
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
-/* ===== Thời tiết hiện tại ===== */
-#current-weather {
+/* === Hero (thời tiết hiện tại) === */
+.hero {
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  padding: 24px 16px 8px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
 
-#city-name {
-  font-size: clamp(1.3rem, 4.5vw, 1.7rem);
-  font-weight: 700;
+.hero-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.hero-city {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.2rem);
+  font-weight: 600;
   line-height: 1.2;
 }
 
-.weather-hero {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 60px;
-}
-
-#weather-icon {
-  font-size: clamp(2.8rem, 12vw, 4rem);
-  line-height: 1;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
-}
-
-#weather-icon:empty {
-  display: none;
-}
-
-#temperature {
-  font-size: clamp(2.7rem, 11vw, 3.8rem);
+.hero-temp {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 12vw, 7rem);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
   font-variant-numeric: tabular-nums;
 }
 
-#weather-description {
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--text-muted);
+.hero-desc {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.metrics-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+.hero-range {
+  font-size: 0.98rem;
+  font-weight: 500;
+  opacity: 0.88;
   margin-top: 4px;
 }
 
-.metric-item {
-  background: var(--surface-subtle);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-sm);
-  padding: 10px 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-
-.metric-icon {
-  width: 16px;
-  height: 16px;
-  color: var(--text-muted);
-}
-
-.metric-label {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.metric-value {
-  font-size: clamp(0.8rem, 3.4vw, 0.98rem);
-  font-weight: 700;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ===== Chất lượng không khí ===== */
-#air-quality {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.aqi-tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--surface-subtle);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.aqi-body {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.aqi-score {
-  flex: 0 0 auto;
-  min-width: 84px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-subtle);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.aqi-caption {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-#aqi-value {
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.aqi-detail {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-#aqi-level {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.aqi-scale {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    #22c55e 0%,
-    #eab308 32%,
-    #f97316 58%,
-    #ef4444 80%,
-    #9333ea 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.aqi-scale-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-/* ===== Dự báo 5 ngày (Desktop: 5 thẻ ngang) ===== */
-#forecast-section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-#forecast-container {
+/* === Hàng 2 cột: Dự báo 5 ngày + Chỉ số phụ === */
+.dashboard-row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.dashboard-row > * { min-width: 0; }
+
+.forecast { display: block; }
+
+.forecast-row {
+  display: grid;
+  grid-template-columns: 70px 36px 40px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.forecast-row:first-child { border-top: 0; }
+
+.fr-day, .fr-min, .fr-max, .hourly-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.fr-icon { font-size: 1.5rem; text-align: center; }
+.fr-min  { opacity: 0.72; text-align: right; font-variant-numeric: tabular-nums; }
+.fr-max  { text-align: left; font-variant-numeric: tabular-nums; }
+.fr-bar  { position: relative; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
+.fr-fill { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #7ee0a5, #f2c94c); }
+
+/* === Thẻ chỉ số phụ === */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
-.forecast-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 14px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-subtle);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  text-align: center;
+.metric-card { padding: 14px 16px; min-width: 0; }
+.metric-wide { grid-column: 1 / -1; }
+
+.metric-card .metric-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.82;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
 
-.forecast-day {
-  font-size: 0.94rem;
+.metric-card .metric-value {
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
   font-weight: 600;
-  text-transform: capitalize;
-}
-
-.forecast-icon {
-  font-size: 1.9rem;
-  line-height: 1;
-}
-
-.forecast-temps {
-  font-size: 0.94rem;
-  font-weight: 700;
-  white-space: nowrap;
+  margin: 6px 0 2px;
   font-variant-numeric: tabular-nums;
 }
 
-/* ===== Biểu đồ 24 giờ ===== */
-#chart-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.metric-note {
+  font-size: 0.82rem;
+  font-weight: 400;
+  opacity: 0.78;
 }
 
+.aqi-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.aqi-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* === Biểu đồ 24 giờ === */
 .chart-wrapper {
   position: relative;
   width: 100%;
   height: 350px;
+  margin-top: 8px;
 }
 
-.app-footer {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-/* ===== Tương thích class cũ (README) ===== */
-.dashboard {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gap);
-  padding: var(--gap);
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.forecast {
-  display: flex;
-  gap: var(--gap);
-  overflow-x: auto;
-}
-
-/* ===== Desktop (>= 768px): giữ bố cục 2 cột gốc ===== */
+/* === Responsive Desktop === */
 @media (min-width: 768px) {
-  .dashboard {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .full-width {
-    grid-column: 1 / -1;
-  }
-
-  main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  #search-section,
-  #forecast-section,
-  #chart-section {
-    grid-column: 1 / -1;
-  }
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #search-section, #hero, .dashboard-row, #chart-section { grid-column: 1 / -1; }
 }
 
-@media (min-width: 1100px) {
-  .dashboard {
-    grid-template-columns: 2fr 1fr;
-  }
+@media (max-width: 800px) {
+  .dashboard-row { grid-template-columns: 1fr; }
 }
 
-/* ===== MOBILE (<= 767px): Blue Weather Dashboard tối ưu ngón tay & 320px–430px ===== */
+/* === Responsive Mobile (<= 767px): Blue Weather Dashboard, tối ưu 320px–430px === */
 @media (max-width: 767px) {
-  :root {
-    --text: #f8fbff;
-    --text-muted: rgba(219, 234, 254, 0.84);
-    --card-bg: rgba(15, 42, 74, 0.56);
-    --card-border: rgba(147, 197, 253, 0.28);
-    --surface-subtle: rgba(56, 189, 248, 0.14);
-    --surface-hover: rgba(56, 189, 248, 0.24);
-    --accent: #38bdf8;
-    --accent-text: #082f49;
-    --shadow: 0 12px 28px rgba(4, 19, 40, 0.34);
-    --radius: 20px;
-    --radius-sm: 14px;
-    --gap: 14px;
-  }
-
-  .app-shell {
-    max-width: 480px;
+  header {
     padding:
-      max(16px, env(safe-area-inset-top))
+      max(18px, env(safe-area-inset-top))
       max(14px, env(safe-area-inset-right))
-      max(22px, env(safe-area-inset-bottom))
+      6px
       max(14px, env(safe-area-inset-left));
   }
 
-  .app-header {
-    padding: 4px 4px 2px;
+  header h1 {
+    font-size: clamp(1.45rem, 6.2vw, 1.9rem);
   }
 
-  .app-header h1 {
-    font-size: clamp(1.5rem, 6.4vw, 1.95rem);
+  main {
+    padding:
+      10px
+      max(14px, env(safe-area-inset-right))
+      12px
+      max(14px, env(safe-area-inset-left));
+    gap: 14px;
   }
 
-  .glass-card,
+  footer {
+    padding:
+      4px
+      max(14px, env(safe-area-inset-right))
+      max(18px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+  }
+
   #search-section,
-  #current-weather,
-  #air-quality,
   #forecast-section,
-  #chart-section {
-    padding: 16px;
+  #chart-section,
+  .glass {
+    background: rgba(12, 42, 78, 0.56);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(4, 19, 40, 0.28);
   }
 
   #search-section {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
     padding: 14px;
+  }
+
+  .search-controls {
+    flex-direction: column;
+    gap: 10px;
   }
 
   #search-form {
@@ -606,90 +474,74 @@ button:focus-visible {
 
   #city-input {
     min-height: 46px;
-    background: rgba(255, 255, 255, 0.96);
+    border-radius: 14px;
     border-color: rgba(186, 230, 253, 0.8);
   }
 
   button {
     min-height: 46px;
-    padding: 10px 14px;
+    border-radius: 14px;
   }
 
   .btn-primary {
     background: linear-gradient(135deg, #38bdf8, #0ea5e9);
     color: #082f49;
-    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.32);
   }
 
   .btn-secondary {
     width: 100%;
-    background: rgba(30, 64, 110, 0.55);
-    border-color: rgba(147, 197, 253, 0.35);
+    background: rgba(30, 64, 110, 0.62);
+    border: 1px solid rgba(147, 197, 253, 0.36);
     color: #eff6ff;
   }
 
-  #current-weather {
-    padding: 20px 16px 16px;
+  .hero {
+    padding: 14px 12px 4px;
   }
 
-  .metrics-grid {
-    gap: 8px;
+  .hero-temp {
+    font-size: clamp(3.8rem, 19vw, 5.2rem);
   }
 
-  .metric-item {
-    padding: 10px 5px;
+  .forecast-row {
+    grid-template-columns: 62px 30px 36px minmax(40px, 1fr) 36px;
+    gap: 6px;
+    padding: 11px 0;
   }
 
-  .metric-icon {
-    color: #7dd3fc;
+  .fr-day {
+    font-size: 0.9rem;
   }
 
-  .aqi-score {
-    min-width: 80px;
-    background: rgba(56, 189, 248, 0.16);
-    border-color: rgba(125, 211, 252, 0.32);
+  .fr-icon {
+    font-size: 1.35rem;
   }
 
-  #forecast-container {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .fr-min, .fr-max {
+    font-size: 0.9rem;
   }
 
-  .forecast-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
+  .metrics {
     gap: 10px;
-    padding: 11px 14px;
-    text-align: left;
   }
 
-  .forecast-day {
-    text-align: left;
+  .metric-card {
+    padding: 13px 12px;
   }
 
-  .forecast-icon {
-    font-size: 1.55rem;
-    text-align: center;
-  }
-
-  .forecast-temps {
-    text-align: right;
+  .metric-card .metric-value {
+    font-size: clamp(1.12rem, 4.6vw, 1.35rem);
   }
 
   .chart-wrapper {
-    height: 255px;
+    height: 260px;
   }
 }
 
-/* ===== Điện thoại rất nhỏ (<= 359px, VD: 320px) ===== */
+/* === Điện thoại rất nhỏ (<= 359px, VD: 320px) === */
 @media (max-width: 359px) {
-  .app-shell {
+  main {
     padding-left: 10px;
     padding-right: 10px;
   }
@@ -698,24 +550,16 @@ button:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .metric-item {
-    padding: 8px 4px;
+  .forecast-row {
+    grid-template-columns: 56px 26px 32px minmax(30px, 1fr) 32px;
+    gap: 5px;
   }
 
-  .metric-value {
-    font-size: 0.78rem;
+  .metric-card {
+    padding: 12px 10px;
   }
 
-  .aqi-body {
-    gap: 10px;
-  }
-
-  .aqi-score {
-    min-width: 72px;
-    padding: 8px 6px;
-  }
-
-  .section-heading {
-    flex-wrap: wrap;
+  .metric-card .metric-label {
+    font-size: 0.72rem;
   }
 }
